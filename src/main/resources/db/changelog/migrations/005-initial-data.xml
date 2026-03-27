@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="005-initial-data" author="lucas.garcia">
+        <insert tableName="pessoa">
+            <column name="id" value="a0000000-0000-0000-0000-000000000001"/>
+            <column name="email" value="joao.silva@email.com"/>
+            <column name="created_at" valueDate="now()"/>
+            <column name="updated_at" valueDate="now()"/>
+        </insert>
+        <insert tableName="pessoa">
+            <column name="id" value="a0000000-0000-0000-0000-000000000002"/>
+            <column name="email" value="maria.souza@email.com"/>
+            <column name="created_at" valueDate="now()"/>
+            <column name="updated_at" valueDate="now()"/>
+        </insert>
+        <insert tableName="pessoa">
+            <column name="id" value="a0000000-0000-0000-0000-000000000003"/>
+            <column name="email" value="carlos.pereira@email.com"/>
+            <column name="created_at" valueDate="now()"/>
+            <column name="updated_at" valueDate="now()"/>
+        </insert>
+
+        <insert tableName="pessoa_fisica">
+            <column name="id" value="a0000000-0000-0000-0000-000000000001"/>
+            <column name="nome" value="João Silva"/>
+            <column name="cpf" value="52998224725"/>
+        </insert>
+        <insert tableName="pessoa_fisica">
+            <column name="id" value="a0000000-0000-0000-0000-000000000002"/>
+            <column name="nome" value="Maria Souza"/>
+            <column name="cpf" value="12345678909"/>
+        </insert>
+        <insert tableName="pessoa_fisica">
+            <column name="id" value="a0000000-0000-0000-0000-000000000003"/>
+            <column name="nome" value="Carlos Pereira"/>
+            <column name="cpf" value="03340696029"/>
+        </insert>
+
+        <insert tableName="pessoa">
+            <column name="id" value="b0000000-0000-0000-0000-000000000001"/>
+            <column name="email" value="contato@techsolutions.com.br"/>
+            <column name="created_at" valueDate="now()"/>
+            <column name="updated_at" valueDate="now()"/>
+        </insert>
+        <insert tableName="pessoa">
+            <column name="id" value="b0000000-0000-0000-0000-000000000002"/>
+            <column name="email" value="financeiro@comercialglobal.com.br"/>
+            <column name="created_at" valueDate="now()"/>
+            <column name="updated_at" valueDate="now()"/>
+        </insert>
+
+        <insert tableName="pessoa_juridica">
+            <column name="id" value="b0000000-0000-0000-0000-000000000001"/>
+            <column name="razao_social" value="Tech Solutions Ltda"/>
+            <column name="cnpj" value="11222333000181"/>
+        </insert>
+        <insert tableName="pessoa_juridica">
+            <column name="id" value="b0000000-0000-0000-0000-000000000002"/>
+            <column name="razao_social" value="Comércio Global S.A."/>
+            <column name="cnpj" value="22333444000181"/>
+        </insert>
+
+        <insert tableName="endereco">
+            <column name="id" value="c0000000-0000-0000-0000-000000000001"/>
+            <column name="logradouro" value="Rua das Flores"/>
+            <column name="numero" value="123"/>
+            <column name="complemento" value="Apto 4B"/>
+            <column name="bairro" value="Centro"/>
+            <column name="cidade" value="São Paulo"/>
+            <column name="estado" value="SP"/>
+            <column name="cep" value="01310-100"/>
+            <column name="pessoa_id" value="a0000000-0000-0000-0000-000000000001"/>
+        </insert>
+        <insert tableName="endereco">
+            <column name="id" value="c0000000-0000-0000-0000-000000000002"/>
+            <column name="logradouro" value="Av. Paulista"/>
+            <column name="numero" value="1000"/>
+            <column name="bairro" value="Bela Vista"/>
+            <column name="cidade" value="São Paulo"/>
+            <column name="estado" value="SP"/>
+            <column name="cep" value="01310-200"/>
+            <column name="pessoa_id" value="b0000000-0000-0000-0000-000000000001"/>
+        </insert>
+        <insert tableName="endereco">
+            <column name="id" value="c0000000-0000-0000-0000-000000000003"/>
+            <column name="logradouro" value="Rua do Comércio"/>
+            <column name="numero" value="500"/>
+            <column name="complemento" value="Sala 10"/>
+            <column name="bairro" value="Centro"/>
+            <column name="cidade" value="Rio de Janeiro"/>
+            <column name="estado" value="RJ"/>
+            <column name="cep" value="20040-020"/>
+            <column name="pessoa_id" value="b0000000-0000-0000-0000-000000000002"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="003-create-pessoa-juridica" author="lucas.garcia">
+        <createTable tableName="pessoa_juridica">
+            <column name="id" type="UUID">
+                <constraints primaryKey="true" nullable="false" primaryKeyName="pk_pessoa_juridica"/>
+            </column>
+            <column name="razao_social" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="cnpj" type="VARCHAR(18)">
+                <constraints nullable="false" unique="true" uniqueConstraintName="uq_pessoa_juridica_cnpj"/>
+            </column>
+        </createTable>
+        <addForeignKeyConstraint
+                baseTableName="pessoa_juridica"
+                baseColumnNames="id"
+                referencedTableName="pessoa"
+                referencedColumnNames="id"
+                constraintName="fk_pessoa_juridica_pessoa"/>
+    </changeSet>
+
+</databaseChangeLog>

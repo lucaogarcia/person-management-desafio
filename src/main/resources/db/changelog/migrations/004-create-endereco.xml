@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="004-create-endereco" author="lucas.garcia">
+        <createTable tableName="endereco">
+            <column name="id" type="UUID">
+                <constraints primaryKey="true" nullable="false" primaryKeyName="pk_endereco"/>
+            </column>
+            <column name="logradouro" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="numero" type="VARCHAR(20)"/>
+            <column name="complemento" type="VARCHAR(100)"/>
+            <column name="bairro" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="cidade" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="estado" type="VARCHAR(2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="cep" type="VARCHAR(9)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="pessoa_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addForeignKeyConstraint
+                baseTableName="endereco"
+                baseColumnNames="pessoa_id"
+                referencedTableName="pessoa"
+                referencedColumnNames="id"
+                constraintName="fk_endereco_pessoa"
+                onDelete="CASCADE"/>
+    </changeSet>
+
+</databaseChangeLog>
